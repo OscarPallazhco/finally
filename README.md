@@ -4,6 +4,16 @@ A visually stunning AI-powered trading workstation that streams live market data
 
 Built entirely by coding agents as a capstone project for an agentic AI coding course.
 
+## Screenshots
+
+**Trading dashboard**: live watchlist with sparklines, price chart, positions, portfolio heatmap and P&L.
+
+![FinAlly trading dashboard](docs/screenshots/dashboard.png)
+
+**AI assistant**: the chat panel analyzing the portfolio.
+
+![FinAlly AI assistant analyzing the portfolio](docs/screenshots/chat.png)
+
 ## Features
 
 - **Live price streaming** via SSE with green/red flash animations
