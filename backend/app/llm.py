@@ -60,7 +60,7 @@ def _mock_response(user_message: str) -> ChatResponse:
 
 _FALLBACK = ChatResponse(message="I could not parse structured output from the model.")
 _NO_KEY = ChatResponse(message="LLM is unavailable because OPENROUTER_API_KEY is not configured.")
-_FAILED = ChatResponse(message="LLM request failed. Please verify your OPENROUTER_API_KEY and try again.")
+_FAILED = ChatResponse(message="LLM request failed. Check the server logs for details and try again.")
 
 
 async def generate_chat_response(
@@ -110,6 +110,8 @@ async def generate_chat_response(
             messages=messages,
             response_format=ChatResponse,
             reasoning_effort="low",
+            # litellm otherwise rejects reasoning_effort for this OpenRouter model
+            allowed_openai_params=["reasoning_effort"],
             extra_body=EXTRA_BODY,
         )
     except Exception as exc:
