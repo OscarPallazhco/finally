@@ -62,25 +62,22 @@ export function ChartPanel() {
   // Sync data when selectedTicker or priceHistory changes
   useEffect(() => {
     if (!seriesRef.current || !selectedTicker) return;
-    const history = priceHistory[selectedTicker];
-    if (!history || history.length === 0) return;
+    const history = priceHistory[selectedTicker] ?? [];
 
-    seriesRef.current.setData(
-      history.map((p) => ({ time: p.time as UTCTimestamp, value: p.value })),
-    );
+    // lightweight-charts throws unless times are strictly ascending
+    const data: { time: UTCTimestamp; value: number }[] = [];
+    for (const p of history) {
+      const last = data[data.length - 1];
+      if (last && p.time <= last.time) continue;
+      data.push({ time: p.time as UTCTimestamp, value: p.value });
+    }
+    seriesRef.current.setData(data);
+    if (data.length === 0) return;
     chartRef.current?.timeScale().fitContent();
   }, [selectedTicker, priceHistory]);
 
-  if (!selectedTicker) {
-    return (
-      <div className="h-full w-full p-3 bg-terminal-surface flex items-center justify-center">
-        <span className="text-text-muted font-mono text-xs uppercase tracking-wider">
-          Select a ticker to view chart
-        </span>
-      </div>
-    );
-  }
-
+  // The chart container is always rendered so the mount-once effect above can
+  // attach to it; the placeholder is overlaid while no ticker is selected.
   return (
     <div className="h-full w-full flex flex-col bg-terminal-surface">
       <div className="px-3 pt-3 pb-1 flex items-center justify-between">
@@ -88,10 +85,19 @@ export function ChartPanel() {
           Chart
         </span>
         <span className="font-mono text-sm font-bold text-text-primary">
-          {selectedTicker}
+          {selectedTicker ?? ""}
         </span>
       </div>
-      <div ref={containerRef} className="flex-1 min-h-0" />
+      <div className="relative flex-1 min-h-0">
+        <div ref={containerRef} className="absolute inset-0" />
+        {!selectedTicker && (
+          <div className="absolute inset-0 flex items-center justify-center bg-terminal-surface">
+            <span className="text-text-muted font-mono text-xs uppercase tracking-wider">
+              Select a ticker to view chart
+            </span>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
