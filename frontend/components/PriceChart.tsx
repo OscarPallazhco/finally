@@ -101,22 +101,23 @@ export default function PriceChart({ ticker, getHistory }: PriceChartProps) {
     });
   });
 
-  if (!ticker) {
-    return (
-      <div className="flex items-center justify-center h-full text-text-muted text-sm">
-        Select a ticker from the watchlist
-      </div>
-    );
-  }
-
+  // The chart container is always rendered so the create-once effect above can
+  // attach to it; the placeholder is overlaid while no ticker is selected.
   return (
     <div className="flex flex-col h-full">
       <div className="px-3 py-2 border-b border-border">
         <h2 className="text-xs font-bold text-text-secondary uppercase tracking-wider">
-          {ticker} -- Price Chart
+          {ticker ? `${ticker} -- Price Chart` : "Price Chart"}
         </h2>
       </div>
-      <div ref={containerRef} className="flex-1 min-h-0" />
+      <div className="relative flex-1 min-h-0">
+        <div ref={containerRef} className="absolute inset-0" />
+        {!ticker && (
+          <div className="absolute inset-0 flex items-center justify-center bg-bg-panel text-text-muted text-sm">
+            Select a ticker from the watchlist
+          </div>
+        )}
+      </div>
     </div>
   );
 }
