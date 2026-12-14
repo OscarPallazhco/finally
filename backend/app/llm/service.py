@@ -241,6 +241,8 @@ async def chat_with_llm(user_message: str, price_cache: PriceCache) -> dict:
             messages=messages,
             response_format=LlmResponse,
             reasoning_effort="low",
+            # litellm otherwise rejects reasoning_effort for this OpenRouter model
+            allowed_openai_params=["reasoning_effort"],
             extra_body=EXTRA_BODY,
         )
         content = response.choices[0].message.content
