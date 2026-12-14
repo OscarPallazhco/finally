@@ -2,6 +2,16 @@
 
 Root-level infrastructure for running FinAlly in a single container on port `8003`, plus containerized backend and Playwright tests.
 
+## Screenshots
+
+**Trading dashboard**: live watchlist with sparklines, price chart, positions, portfolio heatmap and P&L.
+
+![FinAlly trading dashboard](docs/screenshots/dashboard.png)
+
+**AI assistant**: the chat panel analyzing the portfolio.
+
+![FinAlly AI assistant analyzing the portfolio](docs/screenshots/chat.png)
+
 ## Quick Start
 
 1. Create env file:
